@@ -156,6 +156,7 @@ async def run_in_batch(model, group_ids, encoded_img_df, num_workers, merge_unit
     semaphore = asyncio.Semaphore(num_workers)
     len_feature = len(kwargs.get('features',[0]))
     batch_size = num_workers//(3*len_feature)
+    if batch_size == 0: batch_size = 1
         
     async def limited_task(group_id, progress_bar):
         async with semaphore:
